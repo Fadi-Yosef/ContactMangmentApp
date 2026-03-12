@@ -1,0 +1,19 @@
+private boolean isValidMobile(String mobile) {
+    return mobile.matches("^0\\d{9}$");
+}
+
+public boolean addContact(String name, String mobile) {
+
+    if (!isValidMobile(mobile)) {
+        System.out.println("Invalid phone number format.");
+        return false;
+    }
+
+    if (contacts.containsKey(name)) {
+        return false;
+    }
+
+    contacts.put(name, mobile);
+    saveToFile();
+    return true;
+}
